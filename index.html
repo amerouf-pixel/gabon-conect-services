@@ -1026,14 +1026,19 @@
     }
 
     #bg-video {
-      top: 52% !important;
+      position: fixed !important;
+      top: 50% !important;
       left: 50% !important;
+      right: auto !important;
+      bottom: auto !important;
+      margin: 0 !important;
       transform: translate(-50%, -50%) !important;
       width: auto !important;
-      max-width: 88vw !important;
+      max-width: 86vw !important;
       height: 46vh !important;
       max-height: 46vh !important;
       object-fit: contain !important;
+      pointer-events: none !important;
     }
 
     .hero {
@@ -1055,9 +1060,8 @@
       line-height: 1.22 !important;
     }
 
-    /* Texte descendu proprement sous la Terre avec espace symétrique */
     .hero p {
-      margin-top: 52vh !important;
+      margin-top: 48vh !important;
       margin-bottom: 18px !important;
       background: transparent !important;
       backdrop-filter: none !important;
@@ -1066,8 +1070,9 @@
 
     @media (max-width: 768px) {
       #bg-video {
-        top: 49% !important;
-        width: 96vw !important;
+        top: 48% !important;
+        left: 50% !important;
+        width: 94vw !important;
         height: auto !important;
         max-height: 36vh !important;
       }
@@ -1082,7 +1087,7 @@
       }
 
       .hero p {
-        margin-top: 39vh !important;
+        margin-top: 38vh !important;
         font-size: 13px !important;
       }
     }
