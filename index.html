@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
@@ -1463,6 +1463,56 @@
         font-size: 11px;
       }
     }
+      /* ===== FINITIONS TYPOGRAPHIE 15PX + BOUTONS WHATSAPP CARTES ===== */
+    body {
+      font-size: 15px !important;
+      line-height: 1.75 !important;
+    }
+
+    .services-grid .card {
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    .services-grid .card p {
+      font-size: 14px !important;
+      flex: 1 !important;
+      margin-bottom: 16px !important;
+    }
+
+    .service-wa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0a2558;
+      text-decoration: none;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(10, 37, 88, 0.08);
+      transition: color 0.2s ease, gap 0.2s ease;
+    }
+
+    .service-wa-link i {
+      color: #d98a16;
+      font-size: 12px;
+    }
+
+    .service-wa-link:hover {
+      color: #1d4ed8;
+      gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        font-size: 14px !important;
+      }
+      .services-grid .card p {
+        font-size: 13.5px !important;
+      }
+    }
   </style>
   <!-- PWA & MOBILE APP START -->
   <meta name="theme-color" content="#0a2558" />
@@ -1471,6 +1521,17 @@
   <meta name="apple-mobile-web-app-title" content="Gabon Conect" />
   <link rel="manifest" href="manifest.json" />
   <!-- PWA & MOBILE APP END -->
+  <!-- SEO OG & FAVICON START -->
+  <link rel="icon" type="image/png" href="/icon-512.png" />
+  <link rel="apple-touch-icon" href="/icon-512.png" />
+  <meta name="description" content="Gabon Conect Services à Libreville : accueil aéroport, carte de séjour, douanes, import-export, création d'entreprise, fiscalité et courtage d'assurance." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gabon-conect.vercel.app/" />
+  <meta property="og:title" content="Gabon Conect Services — La connexion qui vous propulse" />
+  <meta property="og:description" content="Des services complets, des solutions efficaces, des résultats concrets à Libreville, Gabon." />
+  <meta property="og:image" content="https://gabon-conect.vercel.app/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- SEO OG & FAVICON END -->
 </head>
 <body>
 
@@ -2088,6 +2149,24 @@
     }
   </script>
   <!-- PWA SCRIPT END -->
+  <!-- SERVICE WHATSAPP LINKS START -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.services-grid .card').forEach(card => {
+        if (card.querySelector('.service-wa-link')) return;
+        const titleEl = card.querySelector('h4');
+        const serviceName = titleEl ? titleEl.textContent.trim() : 'vos services';
+        const msg = encodeURIComponent(`Bonjour Gabon Conect Services, je souhaite avoir des informations sur : ${serviceName}.`);
+        const link = document.createElement('a');
+        link.className = 'service-wa-link';
+        link.href = `https://wa.me/24176499269?text=${msg}`;
+        link.target = '_blank';
+        link.innerHTML = 'Demander ce service <i class="fa-solid fa-arrow-right"></i>';
+        card.appendChild(link);
+      });
+    });
+  </script>
+  <!-- SERVICE WHATSAPP LINKS END -->
 </body>
 </html>
 
