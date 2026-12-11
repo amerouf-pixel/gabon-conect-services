@@ -1377,6 +1377,92 @@
         white-space: nowrap !important;
       }
     }
+      /* ===== DOCK BAS-GAUCHE : TÉLÉCHARGER + 4 ICÔNES PARTAGER ===== */
+    .bottom-left-dock {
+      position: fixed !important;
+      left: 104px !important;
+      bottom: 36px !important;
+      z-index: 999 !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      flex-wrap: wrap !important;
+    }
+
+    .bottom-left-dock #pwa-install-btn {
+      position: static !important;
+      left: auto !important;
+      bottom: auto !important;
+      transform: none !important;
+      margin: 0 !important;
+    }
+
+    .share-icons-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(10, 37, 88, 0.14);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(10, 37, 88, 0.1);
+    }
+
+    .share-mini-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-right: 2px;
+      padding-left: 2px;
+    }
+
+    .share-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .share-icon-btn:hover {
+      transform: scale(1.14);
+      opacity: 0.92;
+    }
+
+    .share-fb { background: #1877f2; }
+    .share-ig { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%); }
+    .share-tt { background: #111111; }
+    .share-wa { background: #25d366; }
+
+    @media (max-width: 768px) {
+      .bottom-left-dock {
+        left: 74px !important;
+        bottom: 14px !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 6px !important;
+        max-width: calc(100vw - 145px) !important;
+      }
+
+      .share-mini-label {
+        display: none;
+      }
+
+      .share-icon-btn {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+      }
+    }
   </style>
   <!-- PWA & MOBILE APP START -->
   <meta name="theme-color" content="#0a2558" />
@@ -1936,9 +2022,28 @@
   </script>
   <!-- VIDEO AUTOPLAY FIX END -->
   <!-- PWA SCRIPT START -->
-  <button id="pwa-install-btn" type="button" title="Installer Gabon Conect Services">
-    <i class="fa-solid fa-download"></i> Télécharger votre application
-  </button>
+  <div class="bottom-left-dock">
+    <button id="pwa-install-btn" type="button" title="Installer Gabon Conect Services">
+      <i class="fa-solid fa-download"></i> Télécharger votre application
+    </button>
+
+    <div class="share-icons-bar" aria-label="Partager le site">
+      <span class="share-mini-label">Partager :</span>
+      <a class="share-icon-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https://gabon-conect.vercel.app/" target="_blank" title="Partager sur Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+      <button type="button" class="share-icon-btn share-ig" onclick="shareSocial('Instagram')" title="Partager sur Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </button>
+      <button type="button" class="share-icon-btn share-tt" onclick="shareSocial('TikTok')" title="Partager sur TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+      </button>
+      <a class="share-icon-btn share-wa" href="https://wa.me/?text=D%C3%A9couvrez%20Gabon%20Conect%20Services%20%3A%20https%3A%2F%2Fgabon-conect.vercel.app%2F" target="_blank" title="Partager sur WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
+  </div>
+
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1963,10 +2068,29 @@
         }
       });
     }
+
+    async function shareSocial(platform) {
+      const shareData = {
+        title: 'Gabon Conect Services',
+        text: 'Découvrez Gabon Conect Services — Des services complets, des solutions efficaces, des résultats concrets.',
+        url: 'https://gabon-conect.vercel.app/'
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (e) {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(shareData.url);
+      }
+      alert("Lien copié ! Vous pouvez maintenant le coller pour partager sur " + platform + ".");
+    }
   </script>
   <!-- PWA SCRIPT END -->
 </body>
 </html>
+
 
 
 
