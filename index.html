@@ -1586,14 +1586,17 @@
   <style id="cinema-bg-style">
     #cinema-bg-video {
       position: fixed !important;
-      inset: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      object-fit: cover !important;
+      top: 76px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: 92vw !important;
+      max-width: 1380px !important;
+      height: calc(100vh - 92px) !important;
+      object-fit: contain !important;
       z-index: 0 !important;
       pointer-events: none !important;
       mix-blend-mode: multiply !important;
-      opacity: 0.85 !important;
+      opacity: 0.88 !important;
     }
 
     #bg-video {
@@ -1601,7 +1604,7 @@
       mix-blend-mode: multiply !important;
     }
 
-    header, main, footer, .bottom-left-dock, .floating-earth-icon {
+    header, main, footer {
       position: relative;
       z-index: 2;
     }
@@ -1610,10 +1613,19 @@
       position: fixed !important;
       z-index: 999 !important;
     }
+
+    @media (max-width: 768px) {
+      #cinema-bg-video {
+        top: 72px !important;
+        width: 98vw !important;
+        height: calc(100vh - 80px) !important;
+        opacity: 0.55 !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <!-- CINEMA BG START --><video id="cinema-bg-video" src="/hero-bg.mp4" autoplay muted loop playsinline preload="auto"></video><!-- CINEMA BG END -->
+  <!-- CINEMA BG START --><video id="cinema-bg-video" src="/hero-bg.mp4?v=20261211235915" autoplay muted loop playsinline preload="auto"></video><!-- CINEMA BG END -->
 
   <!-- DÉGRADÉS MÉTALLIQUES SVG -->
   <svg width="0" height="0" style="position:absolute;">
@@ -2247,6 +2259,17 @@
     });
   </script>
   <!-- SERVICE WHATSAPP LINKS END -->
+  <script id="cinema-bg-control">
+    document.addEventListener('DOMContentLoaded', () => {
+      const bgVid = document.getElementById('cinema-bg-video');
+      if (!bgVid) return;
+      bgVid.loop = true;
+      bgVid.playbackRate = 0.7;
+      bgVid.addEventListener('loadedmetadata', () => {
+        bgVid.playbackRate = 0.7;
+      });
+    });
+  </script>
 </body>
 </html>
 
