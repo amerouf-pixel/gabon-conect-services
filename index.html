@@ -1583,8 +1583,37 @@
       }
     }
   </style>
+  <style id="cinema-bg-style">
+    #cinema-bg-video {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      object-fit: cover !important;
+      z-index: 0 !important;
+      pointer-events: none !important;
+      mix-blend-mode: multiply !important;
+      opacity: 0.85 !important;
+    }
+
+    #bg-video {
+      z-index: 1 !important;
+      mix-blend-mode: multiply !important;
+    }
+
+    header, main, footer, .bottom-left-dock, .floating-earth-icon {
+      position: relative;
+      z-index: 2;
+    }
+
+    .bottom-left-dock, .floating-earth-icon {
+      position: fixed !important;
+      z-index: 999 !important;
+    }
+  </style>
 </head>
 <body>
+  <!-- CINEMA BG START --><video id="cinema-bg-video" src="/hero-bg.mp4" autoplay muted loop playsinline preload="auto"></video><!-- CINEMA BG END -->
 
   <!-- DÉGRADÉS MÉTALLIQUES SVG -->
   <svg width="0" height="0" style="position:absolute;">
