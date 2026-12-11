@@ -1,0 +1,10 @@
+﻿{
+  "name": "Gabon Conect Services",
+  "short_name": "Gabon Conect",
+  "description": "Des services complets, des solutions efficaces, des résultats concrets à Libreville, Gabon.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a2558",
+  "orientation": "portrait-primary"
+}
