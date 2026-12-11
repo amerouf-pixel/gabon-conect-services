@@ -1329,6 +1329,54 @@
         font-size: 10px;
       }
     }
+      /* ===== BOUTON DISCRET TÉLÉCHARGER L'APPLICATION (BAS GAUCHE) ===== */
+    #pwa-install-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 7px !important;
+      position: fixed !important;
+      left: 104px !important;
+      bottom: 40px !important;
+      transform: none !important;
+      z-index: 999 !important;
+      padding: 7px 14px !important;
+      border-radius: 999px !important;
+      background: rgba(255, 255, 255, 0.88) !important;
+      color: #0a2558 !important;
+      border: 1px solid rgba(10, 37, 88, 0.2) !important;
+      backdrop-filter: blur(10px) !important;
+      font-family: 'Outfit', sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.2px !important;
+      box-shadow: 0 4px 14px rgba(10, 37, 88, 0.12) !important;
+      cursor: pointer !important;
+      transition: all 0.25s ease !important;
+    }
+
+    #pwa-install-btn i {
+      color: #d98a16 !important;
+      font-size: 12px !important;
+    }
+
+    #pwa-install-btn:hover {
+      background: #0a2558 !important;
+      color: #ffffff !important;
+      border-color: #0a2558 !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 20px rgba(10, 37, 88, 0.24) !important;
+    }
+
+    @media (max-width: 768px) {
+      #pwa-install-btn {
+        left: 74px !important;
+        bottom: 24px !important;
+        padding: 6px 11px !important;
+        font-size: 10px !important;
+        max-width: calc(100vw - 145px) !important;
+        white-space: nowrap !important;
+      }
+    }
   </style>
   <!-- PWA & MOBILE APP START -->
   <meta name="theme-color" content="#0a2558" />
@@ -1876,33 +1924,6 @@
     </video>
   </a>
   <!-- EARTH ICON END -->
-  <!-- PWA SCRIPT START -->
-  <button id="pwa-install-btn"><i class="fa-solid fa-download"></i> Installer l'application</button>
-  <script>
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
-
-    let deferredPrompt;
-    const installBtn = document.getElementById('pwa-install-btn');
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      if (installBtn) installBtn.style.display = 'inline-flex';
-    });
-
-    if (installBtn) {
-      installBtn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        installBtn.style.display = 'none';
-      });
-    }
-  </script>
-  <!-- PWA SCRIPT END -->
   <!-- VIDEO AUTOPLAY FIX START -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -1914,8 +1935,39 @@
     });
   </script>
   <!-- VIDEO AUTOPLAY FIX END -->
+  <!-- PWA SCRIPT START -->
+  <button id="pwa-install-btn" type="button" title="Installer Gabon Conect Services">
+    <i class="fa-solid fa-download"></i> Télécharger votre application
+  </button>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('pwa-install-btn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+        } else {
+          alert("Pour installer l'application Gabon Conect Services :\n\n• Sur iPhone (Safari) : appuyez sur Partager puis 'Sur l'écran d'accueil'.\n• Sur Android / PC (Chrome) : cliquez sur le menu (⋮) puis 'Installer l'application'.");
+        }
+      });
+    }
+  </script>
+  <!-- PWA SCRIPT END -->
 </body>
 </html>
+
 
 
 
