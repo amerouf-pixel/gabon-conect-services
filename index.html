@@ -1590,12 +1590,13 @@
 
     #cinema-bg-video {
       position: fixed !important;
-      top: 52% !important;
+      top: 80px !important;
       left: 50% !important;
-      transform: translate(-50%, -50%) scale(1.22) !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      object-fit: cover !important;
+      transform: translateX(-50%) scale(1.02) !important;
+      width: 98vw !important;
+      max-width: 1520px !important;
+      height: calc(100vh - 96px) !important;
+      object-fit: contain !important;
       z-index: 0 !important;
       pointer-events: none !important;
       mix-blend-mode: multiply !important;
@@ -1608,9 +1609,8 @@
       mix-blend-mode: multiply !important;
     }
 
-    /* Zone centrale bien dégagée pour le titre et le texte */
     .hero h2 {
-      max-width: 680px !important;
+      max-width: 660px !important;
       margin-left: auto !important;
       margin-right: auto !important;
     }
@@ -1636,8 +1636,10 @@
 
     @media (max-width: 768px) {
       #cinema-bg-video {
-        top: 50% !important;
-        transform: translate(-50%, -50%) scale(1.05) !important;
+        top: 72px !important;
+        transform: translateX(-50%) scale(1) !important;
+        width: 98vw !important;
+        height: calc(100vh - 80px) !important;
         opacity: 0.35 !important;
       }
 
