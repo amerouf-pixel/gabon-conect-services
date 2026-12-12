@@ -1609,23 +1609,26 @@
     #services .section-head { margin-bottom: 8px !important; }
     #services .section-head h3 { font-size: 20px !important; margin: 0 !important; }
     #services .section-head p, #services .filter-tabs { display: none !important; }
-    #services .services-grid { grid-template-columns: repeat(5, 1fr) !important; gap: 8px !important; }
-    #services .card { position: relative; flex-direction: row !important; align-items: center !important; gap: 8px; padding: 7px 10px !important; border-radius: 12px !important; min-height: 0 !important; }
+    #services .services-grid { grid-template-columns: repeat(5, 1fr) !important; gap: 10px !important; }
+    #services .card { position: relative; flex-direction: row !important; align-items: center !important; gap: 10px; padding: 10px 12px !important; border-radius: 14px; background: #fff !important; border: 1px solid rgba(10,37,88,.18) !important !important; min-height: 0 !important; }
     #services .card:hover { transform: none; }
-    #services .icon-box { width: 28px !important; height: 28px !important; min-width: 28px; margin: 0 !important; font-size: 12px !important; border-radius: 8px !important; }
-    #services .card h4 { font-size: 12.5px !important; font-weight: 800 !important; line-height: 1.2 !important; margin: 0 !important; color: #0a2558; }
+    #services .icon-box { width: 36px !important; height: 36px !important; min-width: 36px; margin: 0 !important; font-size: 15px !important; border-radius: 8px !important; }
+    #services .card h4 { font-size: 15px !important; font-weight: 800 !important; line-height: 1.25 !important; margin: 0 !important; color: #0a2558; }
     #services .card p { display: none !important; }
     #services .service-wa-link { position: static; border: 0 !important; padding: 0 !important; margin: 0 !important; font-size: 0 !important; }
     #services .service-wa-link i { display: none; }
     #services .service-wa-link::after { content: ""; position: absolute; inset: 0; }
     @media (max-width: 900px) { #services .services-grid { grid-template-columns: repeat(2, 1fr) !important; } }
     @media (max-width: 768px) {
-      .hero p { margin-top: 22vh !important; font-size: 12.5px !important; }
+      .hero p { display: none !important; }
+      .hero-cta { margin-top: 19vh !important; }
+      main { padding-top: 2px !important; }
       #bg-video { top: 33% !important; max-height: 19vh !important; height: auto !important; width: 60vw !important; }
       .hero-cta { flex-direction: row !important; flex-wrap: wrap; justify-content: center; }
-      #services .card { padding: 6px 8px !important; }
-      #services .card h4 { font-size: 11.5px !important; }
-      #services .icon-box { width: 24px !important; height: 24px !important; min-width: 24px; font-size: 11px !important; }
+      #services .card { padding: 7px 8px !important; gap: 7px; }
+      #services .services-grid { gap: 7px !important; }
+      #services .card h4 { font-size: 13px !important; line-height: 1.15 !important; }
+      #services .icon-box { width: 30px !important; height: 30px !important; min-width: 30px; font-size: 13px !important; }
       #services .section-head h3 { font-size: 17px !important; }
     }
   </style>
