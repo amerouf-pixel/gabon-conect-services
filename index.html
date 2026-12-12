@@ -1523,7 +1523,7 @@
   <!-- PWA & MOBILE APP END -->
   <!-- SEO OG & FAVICON START -->
   <link rel="icon" type="image/png" href="/icon-512.png" />
-  <link rel="apple-touch-icon" href="/icon-512.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <meta name="description" content="Gabon Conect Services à Libreville : accueil aéroport, carte de séjour, douanes, import-export, création d'entreprise, fiscalité et courtage d'assurance." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gabon-conect.vercel.app/" />
@@ -2209,6 +2209,16 @@
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
+
+    // Force le demarrage des 3 videos (certains navigateurs bloquent l'autoplay au chargement)
+    (function () {
+      const vids = document.querySelectorAll('video');
+      const go = () => vids.forEach(v => { v.muted = true; if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+      go();
+      window.addEventListener('load', go);
+      document.addEventListener('visibilitychange', go);
+      ['click', 'touchstart', 'scroll', 'keydown'].forEach(ev => document.addEventListener(ev, go, { once: true, passive: true }));
+    })();
 
     let deferredPrompt = null;
     const installBtn = document.getElementById('pwa-install-btn');
