@@ -1583,14 +1583,44 @@
       }
     }
   </style>
-  <style id="services-aligned">
-    /* Seul ajout au design d'origine : services alignes proprement, meme taille, 5 par ligne */
-    #services .services-grid { grid-template-columns: repeat(5, 1fr); gap: 16px; align-items: stretch; }
-    #services .card { padding: 18px 16px; display: flex; flex-direction: column; }
-    #services .card h4 { font-weight: 800; }
-    #services .card p { font-size: 13px; }
-    @media (max-width: 1100px) { #services .services-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 768px)  { #services .services-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+  <style id="services-strip">
+    /* Services alignes des la premiere page (reste du design inchange) */
+    main { padding-top: 6px !important; }
+    .hero { min-height: 0 !important; padding-bottom: 0 !important; margin-bottom: 0 !important; }
+    .hero p { margin-top: 25vh !important; margin-bottom: 10px !important; }
+    #bg-video { top: 38% !important; height: 30vh !important; max-height: 30vh !important; }
+
+    #services { padding: 0 0 14px !important; margin: 0 auto !important; }
+    #services .section-head { margin-bottom: 8px !important; }
+    #services .section-head h3 { font-size: 15px !important; margin: 0 !important; letter-spacing: .04em; }
+    #services .section-head p, #services .filter-tabs { display: none !important; }
+    #services .services-grid { grid-template-columns: repeat(5, 1fr) !important; gap: 8px !important; }
+    #services .card { flex-direction: row !important; align-items: center; gap: 9px; padding: 8px 11px !important; min-height: 0 !important;
+      border-radius: 12px !important; background: rgba(255,255,255,.9) !important; border: 1px solid rgba(10,37,88,.14) !important; cursor: pointer; }
+    #services .card:hover { transform: translateY(-2px); border-color: rgba(217,138,22,.7) !important; }
+    #services .icon-box { width: 30px !important; height: 30px !important; min-width: 30px; margin: 0 !important; font-size: 13px !important; border-radius: 9px !important; }
+    #services .card h4 { font-size: 13.5px !important; font-weight: 800 !important; line-height: 1.2 !important; margin: 0 !important; color: #0a2558; }
+    #services .card p, #services .service-wa-link { display: none !important; }
+
+    @media (max-width: 900px) { #services .services-grid { grid-template-columns: repeat(2, 1fr) !important; } }
+    @media (max-width: 768px) {
+      .hero p { display: none !important; }
+      .hero-cta { margin-top: 17vh !important; }
+      #bg-video { top: 31% !important; height: auto !important; max-height: 20vh !important; width: 64vw !important; }
+      #services .card { padding: 7px 8px !important; gap: 7px; }
+      #services .card h4 { font-size: 12.5px !important; }
+      #services .icon-box { width: 26px !important; height: 26px !important; min-width: 26px; font-size: 12px !important; }
+    }
+
+    /* Fenetre de details */
+    .svc-modal { position: fixed; inset: 0; z-index: 10000; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(10,37,88,.45); backdrop-filter: blur(3px); }
+    .svc-modal.open { display: flex; }
+    .svc-box { position: relative; width: 100%; max-width: 420px; background: #fff; border-radius: 20px; padding: 26px 24px 22px; box-shadow: 0 24px 60px rgba(10,37,88,.35); text-align: center; }
+    .svc-box .svc-ico { width: 54px; height: 54px; margin: 0 auto 12px; border-radius: 16px; background: linear-gradient(145deg,#0a2558,#1d4ed8); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .svc-box h4 { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800; color: #0a2558; margin: 0 0 8px; }
+    .svc-box p { font-size: 15px; color: #475569; line-height: 1.6; margin: 0 0 18px; }
+    .svc-quote { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px; background: linear-gradient(135deg,#0a3d2a,#16a34a); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; font-family: 'Outfit', sans-serif; }
+    .svc-close { position: absolute; top: 10px; right: 12px; border: 0; background: transparent; font-size: 26px; line-height: 1; color: #64748b; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -2237,6 +2267,37 @@
     });
   </script>
   <!-- SERVICE WHATSAPP LINKS END -->
+  <div class="svc-modal" id="svc-modal" role="dialog" aria-modal="true">
+    <div class="svc-box">
+      <button type="button" class="svc-close" id="svc-close" aria-label="Fermer">&times;</button>
+      <div class="svc-ico" id="svc-ico"></div>
+      <h4 id="svc-title"></h4>
+      <p id="svc-desc"></p>
+      <a class="svc-quote" id="svc-quote" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Demander un devis</a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const modal = document.getElementById('svc-modal');
+      const close = () => modal.classList.remove('open');
+      document.querySelectorAll('#services .card').forEach(card => {
+        card.setAttribute('role', 'button'); card.setAttribute('tabindex', '0');
+        const open = () => {
+          const name = card.querySelector('h4').textContent.trim();
+          document.getElementById('svc-title').textContent = name;
+          document.getElementById('svc-desc').textContent = card.querySelector('p').textContent.trim();
+          document.getElementById('svc-ico').innerHTML = card.querySelector('.icon-box').innerHTML;
+          document.getElementById('svc-quote').href = 'https://wa.me/24176499269?text=' + encodeURIComponent('Bonjour Gabon Conect Services, je souhaite un devis pour : ' + name + '.');
+          modal.classList.add('open');
+        };
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      });
+      document.getElementById('svc-close').addEventListener('click', close);
+      modal.addEventListener('click', e => { if (e.target === modal) close(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    })();
+  </script>
 </body>
 </html>
 
