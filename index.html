@@ -1588,20 +1588,33 @@
       position: fixed !important;
       top: 76px !important;
       left: 50% !important;
-      transform: translateX(-50%) !important;
-      width: 92vw !important;
-      max-width: 1380px !important;
+      transform: translateX(-50%) scale(1.06) !important;
+      width: 100vw !important;
+      max-width: 1600px !important;
       height: calc(100vh - 92px) !important;
       object-fit: contain !important;
       z-index: 0 !important;
       pointer-events: none !important;
       mix-blend-mode: multiply !important;
-      opacity: 0.88 !important;
+      filter: brightness(1.08) contrast(1.08) !important;
+      -webkit-mask-image: radial-gradient(ellipse 94% 92% at 50% 50%, #000 84%, transparent 100%) !important;
+      mask-image: radial-gradient(ellipse 94% 92% at 50% 50%, #000 84%, transparent 100%) !important;
+      opacity: 0.90 !important;
     }
 
     #bg-video {
       z-index: 1 !important;
       mix-blend-mode: multiply !important;
+    }
+
+    /* Resserre légèrement le bloc texte au centre pour l'éloigner du bateau et du bouclier */
+    .hero p {
+      max-width: 500px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding: 6px 16px !important;
+      border-radius: 12px !important;
+      background: rgba(255, 255, 255, 0.72) !important;
     }
 
     header, main, footer {
@@ -1617,9 +1630,14 @@
     @media (max-width: 768px) {
       #cinema-bg-video {
         top: 72px !important;
+        transform: translateX(-50%) !important;
         width: 98vw !important;
         height: calc(100vh - 80px) !important;
-        opacity: 0.55 !important;
+        opacity: 0.45 !important;
+      }
+
+      .hero p {
+        max-width: 90vw !important;
       }
     }
   </style>
